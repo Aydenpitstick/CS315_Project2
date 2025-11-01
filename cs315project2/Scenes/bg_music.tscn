@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://s6eda2xiywd0"]
+
+[ext_resource type="AudioStream" uid="uid://cixefu3w4g134" path="res://Assets/Sounds/energetic-chiptune-video-game-music-platformer-8-bit-318348.mp3" id="1_wrh0v"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_wrh0v")
+volume_db = -14.991
+autoplay = true

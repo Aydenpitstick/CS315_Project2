@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi2o6of7cfjyu"]
+
+[ext_resource type="PackedScene" uid="uid://jq0ur0dcqbo1" path="res://Assets/Elements/background.tscn" id="1_ainjc"]
+[ext_resource type="Script" uid="uid://cmgrlysen80dd" path="res://Assets/Scripts/buttons.gd" id="2_ainjc"]
+
+[node name="StartScreen" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_ainjc")]
+position = Vector2(-2, 0)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("2_ainjc")
+
+[node name="Title" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 70.0
+offset_right = 827.0
+offset_bottom = 207.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Platformer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 216.0
+offset_right = 639.0
+offset_bottom = 279.0
+theme_override_font_sizes/font_size = 40
+text = "Start"
+
+[connection signal="pressed" from="Control/Start" to="Control" method="_on_retry_pressed"]

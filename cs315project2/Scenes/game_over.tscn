@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfea3qa3grc7d"]
+
+[ext_resource type="PackedScene" uid="uid://jq0ur0dcqbo1" path="res://Assets/Elements/background.tscn" id="1_8fo1c"]
+[ext_resource type="Script" uid="uid://cmgrlysen80dd" path="res://Assets/Scripts/buttons.gd" id="2_8fo1c"]
+
+[node name="EndScreen" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_8fo1c")]
+position = Vector2(-2, 0)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("2_8fo1c")
+
+[node name="GameOver" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 70.0
+offset_right = 827.0
+offset_bottom = 207.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 216.0
+offset_right = 639.0
+offset_bottom = 279.0
+theme_override_font_sizes/font_size = 40
+text = "Retry"
+
+[node name="Menu" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 303.0
+offset_right = 642.0
+offset_bottom = 366.0
+theme_override_font_sizes/font_size = 40
+text = "Menu"
+
+[connection signal="pressed" from="Control/Retry" to="Control" method="_on_retry_pressed"]
+[connection signal="pressed" from="Control/Menu" to="Control" method="_on_menu_pressed"]

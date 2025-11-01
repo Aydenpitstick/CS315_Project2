@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://bseuv3vnux0wd"]
+
+[ext_resource type="Texture2D" uid="uid://63piw11x44y1" path="res://Assets/Sprites/tilemap_packed.png" id="1_ectfb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ectfb"]
+atlas = ExtResource("1_ectfb")
+region = Rect2(126, 21, 18, 12)
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="Health" type="Label" parent="."]
+offset_left = 1018.0
+offset_right = 1148.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Health: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Coins" type="Label" parent="."]
+offset_left = 1025.0
+offset_top = 37.0
+offset_right = 1138.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Coins: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key?" type="CheckBox" parent="."]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.556
+offset_left = 1037.0
+offset_top = 82.0
+offset_right = -69.0
+offset_bottom = -902.288
+scale = Vector2(2, 2)
+action_mode = 0
+icon = SubResource("AtlasTexture_ectfb")
+icon_alignment = 1

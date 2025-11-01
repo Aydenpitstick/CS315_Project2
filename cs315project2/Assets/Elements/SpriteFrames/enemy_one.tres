@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://b8xm43r5orkit"]
+
+[ext_resource type="Texture2D" uid="uid://c2e14jf7ml0ln" path="res://Assets/Sprites/tilemap-characters_packed.png" id="1_a26sw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a26sw"]
+atlas = ExtResource("1_a26sw")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3f3f"]
+atlas = ExtResource("1_a26sw")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unh1q"]
+atlas = ExtResource("1_a26sw")
+region = Rect2(96, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugl30"]
+atlas = ExtResource("1_a26sw")
+region = Rect2(120, 48, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a26sw")
+}],
+"loop": true,
+"name": &"Detect",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3f3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unh1q")
+}],
+"loop": true,
+"name": &"Follow",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugl30")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]

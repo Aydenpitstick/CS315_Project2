@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://11fj2m4kt17w"]
+
+[ext_resource type="Script" uid="uid://doxgjujaqs2sr" path="res://Assets/Scripts/enemy.gd" id="1_rw4pa"]
+[ext_resource type="SpriteFrames" uid="uid://b8xm43r5orkit" path="res://Assets/Elements/SpriteFrames/enemy_one.tres" id="2_e03km"]
+[ext_resource type="AudioStream" uid="uid://d17yrwv6lkvgm" path="res://Assets/Sounds/hitHurt.wav" id="3_e03km"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_el6qx"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi0ml"]
+size = Vector2(25.3333, 20.6666)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aowtu"]
+radius = 98.6689
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ys0qe"]
+radius = 62.0
+
+[node name="BigEnemy" type="CharacterBody2D"]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_rw4pa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-6.10352e-05, 2)
+shape = SubResource("RectangleShape2D_el6qx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_e03km")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.439484
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(-6.10352e-05, 1.66669)
+shape = SubResource("RectangleShape2D_wi0ml")
+
+[node name="Hurt" type="AudioStreamPlayer" parent="HitBox"]
+stream = ExtResource("3_e03km")
+
+[node name="Detect" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detect"]
+shape = SubResource("CircleShape2D_aowtu")
+
+[node name="Follow" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Follow"]
+shape = SubResource("CircleShape2D_ys0qe")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
+[connection signal="body_entered" from="Detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="Detect" to="." method="_on_detect_body_exited"]
+[connection signal="body_entered" from="Follow" to="." method="_on_follow_body_entered"]
+[connection signal="body_exited" from="Follow" to="." method="_on_follow_body_exited"]

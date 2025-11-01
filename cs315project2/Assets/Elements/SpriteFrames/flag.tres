@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3 uid="uid://drlp5cndvk86h"]
+
+[ext_resource type="Texture2D" uid="uid://63piw11x44y1" path="res://Assets/Sprites/tilemap_packed.png" id="1_wsomc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3nqb"]
+atlas = ExtResource("1_wsomc")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0apcc"]
+atlas = ExtResource("1_wsomc")
+region = Rect2(216, 90, 18, 18)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3nqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0apcc")
+}],
+"loop": true,
+"name": &"Flag",
+"speed": 5.0
+}]

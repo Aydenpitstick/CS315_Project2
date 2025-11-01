@@ -1,0 +1,130 @@
+[gd_scene load_steps=12 format=3 uid="uid://b74sgkugq6ixf"]
+
+[ext_resource type="PackedScene" uid="uid://jq0ur0dcqbo1" path="res://Assets/Elements/background.tscn" id="1_ibwme"]
+[ext_resource type="TileSet" uid="uid://ct30ox58i060x" path="res://Assets/Elements/platforms.tres" id="2_emxoy"]
+[ext_resource type="PackedScene" uid="uid://nw77r2qld7ih" path="res://Assets/Elements/player.tscn" id="3_emxoy"]
+[ext_resource type="PackedScene" uid="uid://5hgdqv4tfkxj" path="res://Assets/Elements/key.tscn" id="4_7ycwu"]
+[ext_resource type="PackedScene" uid="uid://c4qu1b2wf7ob5" path="res://Assets/Elements/lock.tscn" id="5_ye0dk"]
+[ext_resource type="PackedScene" uid="uid://brjmoxyc05jrx" path="res://Assets/Elements/goal.tscn" id="6_gejx0"]
+[ext_resource type="PackedScene" uid="uid://11fj2m4kt17w" path="res://Assets/Elements/big_enemy.tscn" id="6_t1jg6"]
+[ext_resource type="PackedScene" uid="uid://daib1pyt12wqb" path="res://Assets/Elements/coin.tscn" id="7_ye0dk"]
+[ext_resource type="PackedScene" uid="uid://bgi14d8uju2q6" path="res://Assets/Elements/small_enemy.tscn" id="8_t1jg6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ycwu"]
+size = Vector2(45, 126.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1jg6"]
+size = Vector2(45, 172)
+
+[node name="LevelTwo" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_ibwme")]
+position = Vector2(-2, 0)
+
+[node name="TileMap" type="TileMap" parent="."]
+scale = Vector2(2.5, 2.5)
+tile_set = ExtResource("2_emxoy")
+format = 2
+layer_0/tile_data = PackedInt32Array(851968, 65536, 1, 851993, 196608, 1, 917504, 65536, 6, 917529, 196608, 6, 917505, 131072, 6, 917506, 131072, 6, 917507, 131072, 6, 917508, 131072, 6, 917509, 131072, 6, 917511, 131072, 6, 917512, 131072, 6, 917513, 131072, 6, 917514, 131072, 6, 917515, 131072, 6, 917516, 131072, 6, 917517, 131072, 6, 917518, 131072, 6, 917519, 131072, 6, 917520, 131072, 6, 917521, 131072, 6, 917522, 131072, 6, 917523, 131072, 6, 917524, 131072, 6, 917525, 131072, 6, 917526, 131072, 6, 917527, 131072, 6, 917528, 131072, 6, 917510, 131072, 6, 851969, 131072, 1, 851970, 131072, 1, 851971, 131072, 1, 851972, 131072, 1, 851973, 131072, 1, 851974, 131072, 1, 851975, 131072, 1, 851976, 131072, 1, 851977, 131072, 1, 851978, 131072, 1, 851979, 131072, 1, 851980, 131072, 1, 851981, 131072, 1, 851982, 131072, 1, 851983, 327680, 1, 851984, 131072, 6, 851985, 131072, 6, 851986, 131072, 6, 851987, 131072, 6, 851988, 131072, 6, 851989, 262144, 1, 851990, 131072, 1, 851991, 131072, 1, 851992, 131072, 1, 720901, 65536, 0, 720903, 131072, 0, 720902, 131072, 0, 524294, 131072, 0, 524293, 131072, 0, 524292, 131072, 0, 524291, 65536, 0, 458753, 0, 0, 393220, 0, 0, 524296, 131072, 0, 524297, 131072, 0, 524298, 196608, 0, 786436, 0, 0, 655371, 720896, 3, 589835, 720896, 3, 524299, 720896, 2, 720904, 131072, 0, 720905, 131072, 0, 720906, 131072, 0, 720907, 196608, 0, 524295, 131072, 0, 327687, 65536, 0, 327688, 196608, 0, 262152, 720896, 3, 196616, 720896, 3, 131080, 720896, 2, 131079, 196608, 0, 131078, 131072, 0, 131077, 131072, 0, 131076, 131072, 0, 131075, 65536, 0, 131073, 0, 0, 851967, 0, 0, 786431, 0, 0, 720895, 0, 0, 655359, 0, 0, 589823, 0, 0, 524287, 0, 0, 458751, 0, 0, 393215, 0, 0, 327679, 0, 0, 262143, 0, 0, 196607, 0, 0, 131071, 0, 0, 65535, 0, 0, 786458, 0, 0, 720922, 0, 0, 655386, 0, 0, 589850, 0, 0, 524314, 0, 0, 458778, 0, 0, 393242, 0, 0, 327706, 0, 0, 262170, 0, 0, 196634, 0, 0, 131098, 0, 0, 65562, 0, 0, 26, 0, 0, 786447, 65536, 1, 720912, 65536, 1, 655377, 65536, 1, 786448, 131072, 6, 786449, 131072, 6, 720913, 131072, 6, 655378, 131072, 1, 655379, 196608, 1, 720916, 196608, 1, 786453, 196608, 1, 786450, 131072, 6, 786451, 131072, 6, 786452, 131072, 6, 720915, 131072, 6, 720914, 131072, 6, 589847, 65536, 0, 589848, 196608, 0, 524312, 720896, 3, 458776, 720896, 3, 393240, 720896, 3, 327704, 720896, 2, 327703, 196608, 0, 327702, 131072, 0, 327701, 131072, 0, 327700, 65536, 0, 262162, 0, 0, 196624, 196608, 0, 196623, 65536, 0)
+
+[node name="Player" parent="." instance=ExtResource("3_emxoy")]
+position = Vector2(36, 567)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Coin" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(249, 565)
+
+[node name="Coin2" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(289, 566)
+
+[node name="Coin3" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(338, 567)
+
+[node name="Coin4" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(385, 567)
+
+[node name="Coin5" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(426, 566)
+
+[node name="Coin6" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(474, 566)
+
+[node name="Coin7" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(516, 567)
+
+[node name="Coin8" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(384, 340)
+
+[node name="Coin9" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(1010, 207)
+
+[node name="Coin10" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(161, 70)
+
+[node name="Coin11" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(261, 70)
+
+[node name="Coin12" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(68, 296)
+
+[node name="Coin13" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(203, 247)
+
+[node name="Coin14" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(701, 522)
+
+[node name="Coin15" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(745, 476)
+
+[node name="Coin16" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(1023, 565)
+
+[node name="Coin17" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(1073, 565)
+
+[node name="Coin18" parent="." instance=ExtResource("7_ye0dk")]
+position = Vector2(1119, 565)
+
+[node name="Key" parent="." instance=ExtResource("4_7ycwu")]
+position = Vector2(67, 77)
+
+[node name="Goal" parent="." instance=ExtResource("6_gejx0")]
+position = Vector2(699, 112)
+
+[node name="Lock" parent="." instance=ExtResource("5_ye0dk")]
+position = Vector2(700, 112)
+
+[node name="BigEnemy" parent="." instance=ExtResource("6_t1jg6")]
+position = Vector2(213, 342)
+
+[node name="Ladder" type="Area2D" parent="."]
+position = Vector2(517, 432)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_7ycwu")
+
+[node name="Ladder2" type="Area2D" parent="."]
+position = Vector2(382, 162)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder2"]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_7ycwu")
+
+[node name="Ladder3" type="Area2D" parent="."]
+position = Vector2(1102, 342)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder3"]
+position = Vector2(0.5, -23)
+shape = SubResource("RectangleShape2D_t1jg6")
+
+[node name="SmallEnemy" parent="." instance=ExtResource("8_t1jg6")]
+position = Vector2(879, 434)
+
+[connection signal="body_entered" from="Ladder" to="Player" method="_on_ladder_body_entered"]
+[connection signal="body_exited" from="Ladder" to="Player" method="_on_ladder_body_exited"]
+[connection signal="body_entered" from="Ladder2" to="Player" method="_on_ladder_body_entered"]
+[connection signal="body_exited" from="Ladder2" to="Player" method="_on_ladder_body_exited"]
+[connection signal="body_entered" from="Ladder3" to="Player" method="_on_ladder_body_entered"]
+[connection signal="body_exited" from="Ladder3" to="Player" method="_on_ladder_body_exited"]

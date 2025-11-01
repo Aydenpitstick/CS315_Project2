@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://nw77r2qld7ih"]
+
+[ext_resource type="Script" uid="uid://bnirwtlcsy5bh" path="res://Assets/Scripts/player.gd" id="1_myxc7"]
+[ext_resource type="SpriteFrames" uid="uid://bln1aqjexgcc3" path="res://Assets/Elements/SpriteFrames/player.tres" id="2_ab7gm"]
+[ext_resource type="AudioStream" uid="uid://binf0ea7rdwdq" path="res://Assets/Sounds/jump.wav" id="3_ab7gm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gni6d"]
+height = 24.0
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_myxc7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_gni6d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_ab7gm")
+animation = &"Walk"
+autoplay = "Idle"
+frame_progress = 0.825312
+flip_h = true
+
+[node name="Jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ab7gm")

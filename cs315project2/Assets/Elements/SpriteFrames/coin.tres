@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3 uid="uid://bs2fi2232qtbu"]
+
+[ext_resource type="Texture2D" uid="uid://63piw11x44y1" path="res://Assets/Sprites/tilemap_packed.png" id="1_nky83"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nky83"]
+atlas = ExtResource("1_nky83")
+region = Rect2(198, 126, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gout"]
+atlas = ExtResource("1_nky83")
+region = Rect2(216, 126, 18, 18)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nky83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gout")
+}],
+"loop": true,
+"name": &"Spin",
+"speed": 5.0
+}]

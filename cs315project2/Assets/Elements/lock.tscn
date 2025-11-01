@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4qu1b2wf7ob5"]
+
+[ext_resource type="Script" uid="uid://da346gx423w00" path="res://Assets/Scripts/lock.gd" id="1_g4er1"]
+[ext_resource type="Texture2D" uid="uid://63piw11x44y1" path="res://Assets/Sprites/tilemap_packed.png" id="2_s50dr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ep8vc"]
+size = Vector2(18.4, 18.4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgw3l"]
+atlas = ExtResource("2_s50dr")
+region = Rect2(144, 18, 18, 18)
+
+[node name="Lock" type="StaticBody2D"]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_g4er1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.05176e-05, 0)
+shape = SubResource("RectangleShape2D_ep8vc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_tgw3l")

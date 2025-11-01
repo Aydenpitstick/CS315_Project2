@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://daib1pyt12wqb"]
+
+[ext_resource type="Script" uid="uid://cxvy3sp0msgo7" path="res://Assets/Scripts/coin.gd" id="1_fg4ee"]
+[ext_resource type="SpriteFrames" uid="uid://bs2fi2232qtbu" path="res://Assets/Elements/SpriteFrames/coin.tres" id="1_ob6ww"]
+[ext_resource type="AudioStream" uid="uid://6nb55ne8t1pq" path="res://Assets/Sounds/pickupCoin.wav" id="3_g1gpq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fg4ee"]
+size = Vector2(12, 12)
+
+[node name="Coin" type="Area2D"]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_fg4ee")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_ob6ww")
+animation = &"Spin"
+autoplay = "Spin"
+frame_progress = 0.332489
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fg4ee")
+
+[node name="Coin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_g1gpq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

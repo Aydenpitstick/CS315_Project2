@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://5hgdqv4tfkxj"]
+
+[ext_resource type="Script" uid="uid://d07x48nxa4ye8" path="res://Assets/Scripts/key.gd" id="1_j5vgg"]
+[ext_resource type="Texture2D" uid="uid://63piw11x44y1" path="res://Assets/Sprites/tilemap_packed.png" id="2_80y55"]
+[ext_resource type="AudioStream" uid="uid://d2rihx44ud1l0" path="res://Assets/Sounds/powerUp.wav" id="3_80y55"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgw3l"]
+size = Vector2(18.6667, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yb7v2"]
+atlas = ExtResource("2_80y55")
+region = Rect2(126, 21, 18, 12)
+
+[node name="Key" type="Area2D"]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_j5vgg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6.10352e-05, 0)
+shape = SubResource("RectangleShape2D_tgw3l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_yb7v2")
+
+[node name="Key" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_80y55")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
